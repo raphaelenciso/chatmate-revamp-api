@@ -1,4 +1,5 @@
 import { type Request } from 'express';
+import { Socket } from 'socket.io';
 
 /**
  * Custom request interface with user information
@@ -43,6 +44,8 @@ export interface IUser {
   isActive: boolean;
   avatar: string;
   refreshToken?: string;
+  lastSeen: Date;
+  isOnline: boolean;
 }
 
 /**
@@ -52,4 +55,19 @@ export interface JWTPayload {
   id: string;
   email: string;
   role: string;
+}
+
+/**
+ * Extended Socket interface with userId property
+ */
+export interface AuthenticatedSocket extends Socket {
+  userId?: string;
+}
+
+export interface AuthenticatedRequest extends Request {
+  user?: {
+    id: string;
+    email: string;
+    role: string;
+  };
 }

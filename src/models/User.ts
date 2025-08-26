@@ -56,6 +56,15 @@ const userSchema = new Schema<IUserDocument>(
       type: String,
       select: false, // Don't include refresh token in queries by default
     },
+
+    lastSeen: {
+      type: Date,
+      default: Date.now,
+    },
+    isOnline: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     timestamps: true,

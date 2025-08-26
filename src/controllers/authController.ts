@@ -49,7 +49,7 @@ export const register = asyncHandler(
       success: true,
       message: 'User registered successfully',
       data: {
-        user: user.toJSON(),
+        ...user.toJSON(),
         accessToken: tokens.accessToken,
         refreshToken: tokens.refreshToken,
       },
@@ -104,7 +104,7 @@ export const login = asyncHandler(
       success: true,
       message: 'Login successful',
       data: {
-        user: user.toJSON(),
+        ...user.toJSON(),
         accessToken: tokens.accessToken,
         refreshToken: tokens.refreshToken,
       },
