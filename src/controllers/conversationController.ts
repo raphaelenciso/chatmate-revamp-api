@@ -1,4 +1,4 @@
-import { AuthenticatedRequest, AuthRequest } from '@/types';
+import { AuthenticatedRequest } from '@/types/IAuth';
 import { Conversation } from '../models/Conversation';
 import { Response } from 'express';
 

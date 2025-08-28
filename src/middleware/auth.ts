@@ -1,18 +1,20 @@
 import { Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User';
-import { AuthRequest, JWTPayload } from '../types';
+
 import {
   verifyAccessToken,
   verifyRefreshToken,
   generateTokens,
 } from '../utils/jwt';
+import { JwtPayload } from '../types/IJwt';
+import { AuthenticatedRequest } from '../types/IAuth';
 
 /**
  * Protect routes - verify JWT token
  */
 export const protect = async (
-  req: AuthRequest,
+  req: AuthenticatedRequest,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
@@ -36,7 +38,7 @@ export const protect = async (
     }
 
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as JWTPayload;
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
 
     // Get user from database
     const user = await User.findById(decoded.id).select('-password');
@@ -69,7 +71,11 @@ export const protect = async (
  * Authorize specific roles
  */
 export const authorize = (...roles: string[]) => {
-  return (req: AuthRequest, res: Response, next: NextFunction): void => {
+  return (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): void => {
     if (!req.user) {
       res.status(401).json({
         success: false,

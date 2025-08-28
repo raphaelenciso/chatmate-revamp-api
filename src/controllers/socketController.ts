@@ -1,5 +1,5 @@
+import { AuthenticatedSocket } from '@/types/IAuth';
 import { User } from '../models/User';
-import { AuthenticatedSocket } from '../types';
 
 export const socketController = async (socket: AuthenticatedSocket) => {
   console.log(`User ${socket.userId} connected`);

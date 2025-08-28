@@ -1,10 +1,10 @@
+import { JwtPayload } from '@/types/IJwt';
 import jwt from 'jsonwebtoken';
-import { JWTPayload } from '../types';
 
 /**
  * Generate access token (30 minutes)
  */
-export const generateAccessToken = (payload: JWTPayload): string => {
+export const generateAccessToken = (payload: JwtPayload): string => {
   return jwt.sign(payload, process.env.JWT_SECRET!, {
     expiresIn: '30m',
   } as any);
@@ -13,7 +13,7 @@ export const generateAccessToken = (payload: JWTPayload): string => {
 /**
  * Generate refresh token (30 days)
  */
-export const generateRefreshToken = (payload: JWTPayload): string => {
+export const generateRefreshToken = (payload: JwtPayload): string => {
   return jwt.sign(
     payload,
     process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET!,
@@ -26,7 +26,7 @@ export const generateRefreshToken = (payload: JWTPayload): string => {
 /**
  * Generate both access and refresh tokens
  */
-export const generateTokens = (payload: JWTPayload) => {
+export const generateTokens = (payload: JwtPayload) => {
   return {
     accessToken: generateAccessToken(payload),
     refreshToken: generateRefreshToken(payload),
@@ -36,18 +36,18 @@ export const generateTokens = (payload: JWTPayload) => {
 /**
  * Verify access token
  */
-export const verifyAccessToken = (token: string): JWTPayload => {
-  return jwt.verify(token, process.env.JWT_SECRET!) as JWTPayload;
+export const verifyAccessToken = (token: string): JwtPayload => {
+  return jwt.verify(token, process.env.JWT_SECRET!) as JwtPayload;
 };
 
 /**
  * Verify refresh token
  */
-export const verifyRefreshToken = (token: string): JWTPayload => {
+export const verifyRefreshToken = (token: string): JwtPayload => {
   return jwt.verify(
     token,
     process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET!
-  ) as JWTPayload;
+  ) as JwtPayload;
 };
 
 // Backward compatibility

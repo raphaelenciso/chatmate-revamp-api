@@ -1,5 +1,15 @@
-import { IConversation } from '@/types/IConversation';
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Document, Schema, Types } from 'mongoose';
+import { IUser } from './User';
+
+export interface IConversation {
+  _id: Types.ObjectId;
+  participants: Types.ObjectId[] | IUser[];
+  lastMessage?: {
+    content: string;
+    sender: Types.ObjectId | IUser;
+    timestamp: Date;
+  };
+}
 
 export interface IConversationDocument
   extends Omit<IConversation, '_id'>,

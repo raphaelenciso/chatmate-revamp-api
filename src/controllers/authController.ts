@@ -3,7 +3,7 @@ import { User } from '../models/User';
 import { generateTokens, verifyRefreshToken } from '../utils/jwt';
 import { asyncHandler } from '../utils/asyncHandler';
 import { AppError } from '../middleware/errorHandler';
-import { ApiResponse } from '../types';
+import { ApiResponse } from '../types/IResponse';
 
 /**
  * Register a new user

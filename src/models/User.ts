@@ -1,6 +1,18 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Document, Schema, Types } from 'mongoose';
 import bcrypt from 'bcryptjs';
-import { IUser } from '../types';
+
+export interface IUser {
+  _id: Types.ObjectId;
+  avatar: string;
+  username: string;
+  email: string;
+  password: string;
+  role: 'user' | 'admin';
+  isActive: boolean;
+  lastSeen: Date;
+  isOnline: boolean;
+  refreshToken?: string;
+}
 
 /**
  * User document interface extending mongoose Document
@@ -14,11 +26,16 @@ export interface IUserDocument extends Omit<IUser, '_id'>, Document {
  */
 const userSchema = new Schema<IUserDocument>(
   {
+    avatar: {
+      type: String,
+      required: [true, 'avatar is required'],
+    },
     username: {
       type: String,
       required: [true, 'Username is required'],
       unique: true,
       trim: true,
+      minlength: [3, 'Username must be at least 3 characters'],
       maxlength: [50, 'Username cannot exceed 50 characters'],
     },
     email: {
@@ -31,10 +48,6 @@ const userSchema = new Schema<IUserDocument>(
         /^\w+([.-]?\w+)*@\w+([.-]?\w+)*(\.\w{2,3})+$/,
         'Please enter a valid email',
       ],
-    },
-    avatar: {
-      type: String,
-      required: [true, 'avatar is required'],
     },
     password: {
       type: String,
@@ -51,12 +64,6 @@ const userSchema = new Schema<IUserDocument>(
       type: Boolean,
       default: true,
     },
-
-    refreshToken: {
-      type: String,
-      select: false, // Don't include refresh token in queries by default
-    },
-
     lastSeen: {
       type: Date,
       default: Date.now,
@@ -64,6 +71,10 @@ const userSchema = new Schema<IUserDocument>(
     isOnline: {
       type: Boolean,
       default: false,
+    },
+    refreshToken: {
+      type: String,
+      select: false,
     },
   },
   {
@@ -73,7 +84,6 @@ const userSchema = new Schema<IUserDocument>(
         ret.id = ret._id;
         delete ret._id;
         delete ret.__v;
-        delete ret.password;
         return ret;
       },
     },
@@ -88,7 +98,7 @@ userSchema.pre('save', async function (next) {
 
   try {
     const salt = await bcrypt.genSalt(12);
-    (this as any).password = await bcrypt.hash((this as any).password, salt);
+    this.password = await bcrypt.hash(this.password, salt);
     next();
   } catch (error) {
     next(error as Error);
@@ -101,7 +111,7 @@ userSchema.pre('save', async function (next) {
 userSchema.methods.comparePassword = async function (
   candidatePassword: string
 ): Promise<boolean> {
-  return bcrypt.compare(candidatePassword, (this as any).password);
+  return bcrypt.compare(candidatePassword, this.password);
 };
 
 /**

@@ -2,7 +2,8 @@ import { Response } from 'express';
 import { User } from '../models/User';
 import { asyncHandler } from '../utils/asyncHandler';
 import { AppError } from '../middleware/errorHandler';
-import { AuthRequest, ApiResponse, PaginationMeta } from '../types';
+import { AuthenticatedRequest } from '@/types/IAuth';
+import { ApiResponse } from '@/types/IResponse';
 
 /**
  * Get users with optional search functionality
@@ -10,7 +11,7 @@ import { AuthRequest, ApiResponse, PaginationMeta } from '../types';
  * @access Private
  */
 export const getUsers = asyncHandler(
-  async (req: AuthRequest, res: Response): Promise<void> => {
+  async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     const {
       username,
       email,
@@ -104,7 +105,7 @@ export const getUsers = asyncHandler(
  * @access Private
  */
 export const getUserById = asyncHandler(
-  async (req: AuthRequest, res: Response): Promise<void> => {
+  async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     const user = await User.findById(req.params.id).select('-password');
 
     if (!user || !user.isActive) {
@@ -127,7 +128,7 @@ export const getUserById = asyncHandler(
  * @access Private
  */
 export const updateUser = asyncHandler(
-  async (req: AuthRequest, res: Response): Promise<void> => {
+  async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     const { username, email } = req.body;
     const userId = req.params.id;
 
@@ -191,7 +192,7 @@ export const updateUser = asyncHandler(
  * @access Private/Admin
  */
 export const deleteUser = asyncHandler(
-  async (req: AuthRequest, res: Response): Promise<void> => {
+  async (req: AuthenticatedRequest, res: Response): Promise<void> => {
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { isActive: false },
