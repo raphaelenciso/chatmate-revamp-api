@@ -1,9 +1,13 @@
 import { Router } from 'express';
 import { protect } from '../middleware/auth';
-import { postMessage } from '../controllers/messageController';
+import {
+  getMessagesByConversationId,
+  postMessage,
+} from '../controllers/messageController';
 
 const router = Router();
 
 router.post('/', protect, postMessage);
+router.get('/:conversationId', protect, getMessagesByConversationId);
 
 export default router;

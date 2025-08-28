@@ -6,7 +6,7 @@ export const postConversation = async (
   req: AuthenticatedRequest,
   res: Response
 ) => {
-  const { participants } = req.body;
+  const { participants, lastMessage } = req.body;
   const currentUserId = req.user!.id; // Access the authenticated user's ID
 
   // Ensure the current user is included in participants
@@ -16,6 +16,10 @@ export const postConversation = async (
 
   const conversation = await Conversation.create({
     participants: allParticipants,
+    lastMessage: {
+      content: lastMessage.content,
+      sender: lastMessage.sender,
+    },
   });
 
   res.status(201).json(conversation);
@@ -25,11 +29,19 @@ export const getConversations = async (
   req: AuthenticatedRequest,
   res: Response
 ) => {
-  const userId = req.user?.id; // Access the authenticated user's ID
+  // Handle array of participant IDs from query params
+  const participantsIds = req.query.participantsIds as string[];
+  const userId = req.user?.id;
 
-  // Find conversations where the current user is a participant
+  const allParticipants = [req.user?.id];
+
+  if (participantsIds) {
+    allParticipants.push(...participantsIds);
+  }
+
+  // Find conversations where all specified participants are included
   const conversations = await Conversation.find({
-    participants: userId,
+    participants: { $all: allParticipants },
   })
     .select('participants lastMessage')
     .populate({
@@ -46,5 +58,8 @@ export const getConversations = async (
       },
     });
 
-  res.status(200).json(conversations);
+  res.status(200).json({
+    success: true,
+    data: conversations,
+  });
 };

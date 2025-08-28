@@ -35,9 +35,19 @@ const conversationSchema = new Schema<IConversationDocument>(
       },
     ],
     lastMessage: {
-      type: Schema.Types.ObjectId,
-      ref: 'Message',
-      required: true,
+      content: {
+        type: String,
+        required: true,
+      },
+      sender: {
+        type: Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+      },
+      timestamp: {
+        type: Date,
+        default: Date.now,
+      },
     },
   },
   {
