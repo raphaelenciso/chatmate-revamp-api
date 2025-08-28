@@ -1,5 +1,5 @@
 import { AuthenticatedRequest } from '@/types/IAuth';
-import { Conversation } from '../models/Conversation';
+import { Conversation } from '../../models/Conversation';
 import { Response } from 'express';
 
 export const postConversation = async (

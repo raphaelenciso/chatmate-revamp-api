@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import { User } from '../models/User';
-import { generateTokens, verifyRefreshToken } from '../utils/jwt';
-import { asyncHandler } from '../utils/asyncHandler';
+import { User } from '../../models/User';
+import { generateTokens, verifyRefreshToken } from '../../utils/jwt';
+import { asyncHandler } from '../../utils/asyncHandler';
 import { AppError } from '../middleware/errorHandler';
-import { ApiResponse } from '../types/IResponse';
+import { ApiResponse } from '../../types/IResponse';
 
 /**
  * Register a new user

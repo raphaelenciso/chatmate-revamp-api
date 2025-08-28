@@ -1,6 +1,6 @@
 import { Response } from 'express';
-import { User } from '../models/User';
-import { asyncHandler } from '../utils/asyncHandler';
+import { User } from '../../models/User';
+import { asyncHandler } from '../../utils/asyncHandler';
 import { AppError } from '../middleware/errorHandler';
 import { AuthenticatedRequest } from '@/types/IAuth';
 import { ApiResponse } from '@/types/IResponse';

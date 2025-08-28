@@ -26,8 +26,8 @@
       "@/*": ["src/*"],
       "@/controllers/*": ["src/controllers/*"],
       "@/models/*": ["src/models/*"],
-      "@/routes/*": ["src/routes/*"],
-      "@/middleware/*": ["src/middleware/*"],
+      "@/routes/*": ["src/api/routes/*"],
+      "@/middleware/*": ["src/api/middleware/*"],
       "@/utils/*": ["src/utils/*"],
       "@/config/*": ["src/config/*"]
     }

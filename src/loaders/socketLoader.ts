@@ -1,6 +1,6 @@
 import { Server } from 'socket.io';
-import { authenticateSocket } from '../middleware/auth';
-import { socketController } from '../controllers/socketController';
+import { authenticateSocket } from '../api/middleware/auth';
+import { socketController } from '../api/controllers/socketController';
 
 export default async ({ ioServer }: { ioServer: Server }) => {
   // To do refresh token if invalid

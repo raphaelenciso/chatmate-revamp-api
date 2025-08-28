@@ -1,13 +1,10 @@
-import { errorHandler } from '../middleware/errorHandler';
-import { notFound } from '../middleware/notFound';
+import { errorHandler } from '../api/middleware/errorHandler';
+import { notFound } from '../api/middleware/notFound';
 import cors from 'cors';
 import { Application, json, urlencoded } from 'express';
 import helmet from 'helmet';
 import morgan from 'morgan';
-import userRoutes from '../routes/userRoutes';
-import conversationRoutes from '../routes/conversationRoutes';
-import messageRoutes from '../routes/messageRoutes';
-import authRoutes from '../routes/authRoutes';
+import apiRoutes from '../api/routes';
 
 export default async ({ app }: { app: Application }) => {
   app.use(helmet()); // Security headers
@@ -23,11 +20,8 @@ export default async ({ app }: { app: Application }) => {
   app.use(json({ limit: '10mb' }));
   app.use(urlencoded({ extended: true, limit: '10mb' }));
 
-  // API Routes
-  app.use('/api/auth', authRoutes);
-  app.use('/api/users', userRoutes);
-  app.use('/api/conversations', conversationRoutes);
-  app.use('/api/messages', messageRoutes);
+  // Mount all API routes under /api prefix
+  app.use('/api', apiRoutes);
 
   // Health check endpoint
   app.get('/health', (req, res) => {

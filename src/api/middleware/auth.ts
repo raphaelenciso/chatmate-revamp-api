@@ -1,14 +1,14 @@
 import { Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { User } from '../models/User';
+import { User } from '../../models/User';
 
 import {
   verifyAccessToken,
   verifyRefreshToken,
   generateTokens,
-} from '../utils/jwt';
-import { JwtPayload } from '../types/IJwt';
-import { AuthenticatedRequest } from '../types/IAuth';
+} from '../../utils/jwt';
+import { JwtPayload } from '../../types/IJwt';
+import { AuthenticatedRequest } from '../../types/IAuth';
 
 /**
  * Protect routes - verify JWT token
