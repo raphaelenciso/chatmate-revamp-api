@@ -1,29 +1,32 @@
 import { AuthenticatedRequest } from '@/types/IAuth';
 import { Conversation } from '../../models/Conversation';
 import { Response } from 'express';
+import { asyncHandler } from '../../utils/asyncHandler';
 
-export const postConversation = async (
-  req: AuthenticatedRequest,
-  res: Response
-) => {
-  const { participants, lastMessage } = req.body;
-  const currentUserId = req.user!.id; // Access the authenticated user's ID
+export const postConversation = asyncHandler(
+  async (req: AuthenticatedRequest, res: Response) => {
+    const { participants, lastMessage } = req.body;
+    const currentUserId = req.user!.id; // Access the authenticated user's ID
 
-  // Ensure the current user is included in participants
-  const allParticipants = participants.includes(currentUserId)
-    ? participants
-    : [...participants, currentUserId];
+    // Ensure the current user is included in participants
+    const allParticipants = participants.includes(currentUserId)
+      ? participants
+      : [...participants, currentUserId];
 
-  const conversation = await Conversation.create({
-    participants: allParticipants,
-    lastMessage: {
-      content: lastMessage.content,
-      sender: lastMessage.sender,
-    },
-  });
+    const conversation = await Conversation.create({
+      participants: allParticipants,
+      lastMessage: {
+        content: lastMessage.content,
+        sender: lastMessage.sender,
+      },
+    });
 
-  res.status(201).json(conversation);
-};
+    res.status(201).json({
+      success: true,
+      data: conversation,
+    });
+  }
+);
 
 export const getConversations = async (
   req: AuthenticatedRequest,

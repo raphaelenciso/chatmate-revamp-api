@@ -5,5 +5,7 @@ import { socketController } from '../api/controllers/socketController';
 export default async ({ ioServer }: { ioServer: Server }) => {
   // To do refresh token if invalid
   ioServer.use(authenticateSocket);
-  ioServer.on('connection', socketController);
+  ioServer.on('connection', (socket) => {
+    socketController(socket, ioServer);
+  });
 };

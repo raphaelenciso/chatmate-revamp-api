@@ -2,8 +2,9 @@ import { Conversation } from '../../models/Conversation';
 import { Message } from '../../models/Message';
 import { Request, Response } from 'express';
 import { AppError } from '../middleware/errorHandler';
+import { asyncHandler } from '../../utils/asyncHandler';
 
-export const postMessage = async (req: Request, res: Response) => {
+export const postMessage = asyncHandler(async (req: Request, res: Response) => {
   const { conversation, sender, content } = req.body;
 
   const message = await Message.create({
@@ -22,7 +23,7 @@ export const postMessage = async (req: Request, res: Response) => {
   });
 
   res.status(201).json(message);
-};
+});
 
 export const getMessagesByConversationId = async (
   req: Request,

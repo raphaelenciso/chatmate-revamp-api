@@ -17,23 +17,17 @@ export interface IConversationDocument
 
 const conversationSchema = new Schema<IConversationDocument>(
   {
-    participants: [
-      {
-        type: Schema.Types.ObjectId,
-        ref: 'User',
-        required: true,
-        validate: {
-          validator: async function (this: any) {
-            // Get unique participants count
-            const uniqueParticipants = new Set(this.participants);
-            // Validate minimum 2 unique participants
-            return uniqueParticipants.size >= 2;
-          },
-          message: 'Conversation must have at least 2 unique participants',
+    participants: {
+      type: [
+        {
+          type: Schema.Types.ObjectId,
+          ref: 'User',
+          required: true,
         },
-        unique: true,
-      },
-    ],
+      ],
+      required: true,
+      unique: true,
+    },
     lastMessage: {
       content: {
         type: String,
@@ -64,11 +58,18 @@ const conversationSchema = new Schema<IConversationDocument>(
   }
 );
 
+// Pre-save middleware to sort participants for consistent uniqueness checking
+conversationSchema.pre('save', function (next) {
+  // Sort participants array to ensure consistent order for uniqueness
+  this.participants.sort((a, b) => a.toString().localeCompare(b.toString()));
+  next();
+});
+
+// Ensure uniqueness of participant combinations
+
 const Conversation = mongoose.model<IConversationDocument>(
   'Conversation',
   conversationSchema
 );
-
-Conversation.createIndexes();
 
 export { Conversation };
