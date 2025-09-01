@@ -66,3 +66,21 @@ export const getConversations = async (
     data: conversations,
   });
 };
+
+export const getConversationById = asyncHandler(
+  async (req: AuthenticatedRequest, res: Response) => {
+    const { conversationId } = req.params;
+    const conversation = await Conversation.findById(conversationId).populate({
+      path: 'messages',
+      select: 'content sender createdAt',
+      populate: {
+        path: 'sender',
+        select: 'username avatar isOnline lastSeen',
+      },
+    });
+    res.status(200).json({
+      success: true,
+      data: conversation,
+    });
+  }
+);
