@@ -11,9 +11,7 @@ export default async ({ app }: { app: Application }) => {
   app.use(morgan('combined')); // Logging
   app.use(
     cors({
-      origin: process.env.ALLOWED_ORIGINS?.split(',') || [
-        'http://localhost:3000',
-      ],
+      origin: '*',
       credentials: true,
     })
   );

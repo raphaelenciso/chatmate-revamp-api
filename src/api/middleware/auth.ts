@@ -129,15 +129,24 @@ const verifyTokenWithRefresh = async (
       // Verify refresh token
       const refreshDecoded = verifyRefreshToken(refreshToken);
 
+      console.log(refreshDecoded);
+
       // Find user and check if refresh token matches
       const user = await User.findById(refreshDecoded.id).select(
         '+refreshToken'
       );
 
-      if (!user || !user.isActive || user.refreshToken !== refreshToken) {
+      if (!user || !user.isActive) {
         return {
           success: false,
           error: 'Invalid refresh token',
+        };
+      }
+
+      if (user.refreshToken !== refreshToken) {
+        return {
+          success: false,
+          error: 'Token integrity compromised',
         };
       }
 
@@ -170,6 +179,8 @@ const verifyTokenWithRefresh = async (
 export const authenticateSocket = async (socket: any, next: any) => {
   const accessToken = socket.handshake.auth.accessToken;
   const refreshToken = socket.handshake.auth.refreshToken;
+
+  console.log({ accessToken, refreshToken });
 
   if (!accessToken) {
     return next(new Error('Authentication error: No access token provided'));
